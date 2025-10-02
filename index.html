@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AY‑ZE Saç & Güzellik Merkezi | Avcılar</title>
+  <meta name="description" content="AY‑ZE Saç & Güzellik Merkezi – Avcılar/İstanbul. Saç, cilt bakımı, makyaj. Randevu ve WhatsApp sohbet için tıklayın." />
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff8fb;
+      --primary:#e91e63; /* pembe */
+      --primary-600:#c2185b;
+      --accent:#111;
+      --gold:#bfa16a;
+      --text:#1f1f1f;
+      --muted:#666;
+      --card:#ffffff;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --radius:18px;
+      --hero-blob:#ffd9e8;
+      --flower-petal:#ffffff;
+      --flower-center:#ffc85a;
+      --flower-stroke:#e6b3c3;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(160%) blur(8px);
+      border-bottom:1px solid #f2e7ec
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff7aa2);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+    .logo span{font-weight:700}
+    .cta{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid #f1d6df;background:#fff;box-shadow:var(--shadow);font-weight:600}
+    .btn--primary{background:var(--primary);color:#fff;border-color:transparent}
+    .btn--ghost{background:transparent;border-color:#f0d9e1}
+
+    .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+    .grid{display:grid;gap:26px}
+    @media(min-width:860px){.grid{grid-template-columns:1.2fr .8fr;align-items:center}}
+    .hero h1{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:1px solid #f5e9ee}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .badge{padding:8px 12px;border-radius:999px;background:#fff0f6;border:1px solid #ffd9e8;color:#ad1457;font-weight:600;font-size:13px}
+
+    .section{padding:36px 0}
+    .section h2{font-size:clamp(22px,2.4vw,30px);margin:0 0 12px}
+    .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .item{padding:16px;border:1px solid #f4e1e8;border-radius:14px;background:#fff}
+
+    .contact{display:grid;gap:14px}
+    .contact a{display:flex;align-items:center;gap:10px}
+    .map{border:0;width:100%;height:260px;border-radius:14px}
+
+    footer{padding:24px 0 120px;color:#777;font-size:13px}
+
+    /* WhatsApp FAB + Popup */
+    .wa-wrapper{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:10px}
+    .wa-popup{width:min(320px,86vw);background:#ffffff;border:1px solid #f1d6df;border-radius:16px;box-shadow:var(--shadow);padding:14px;display:none}
+    .wa-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .wa-avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#ff7aa2);display:grid;place-items:center;color:#fff;font-weight:700}
+    .wa-title{font-weight:700}
+    .wa-sub{font-size:12px;color:#777}
+    .wa-actions{display:grid;gap:10px;margin-top:8px}
+    .wa-actions a{padding:10px 12px;border:1px solid #f4d6e0;border-radius:12px;display:flex;align-items:center;justify-content:space-between}
+    .wa-actions a span{font-weight:600}
+
+    .wa-fab{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;border:none;border-radius:999px;padding:12px 14px;font-weight:700;box-shadow:0 14px 30px rgba(37,211,102,.35);cursor:pointer}
+    .wa-fab small{opacity:.9}
+
+    .hide-mobile{display:none}
+    @media(min-width:520px){.hide-mobile{display:inline}}
+      /* Form styles */
+    .form{background:#fff;border:1px solid #f4e1e8;border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+    .form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:720px){.form-grid{grid-template-columns:1fr 1fr}}
+    .form-grid .full{grid-column:1/-1}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ead6dd;border-radius:12px;font-family:inherit}
+    textarea{min-height:110px;resize:vertical}
+    .form button{padding:12px 16px;border-radius:12px;border:none;background:var(--primary);color:#fff;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+  /* Brand logo image */
+    .brand-logo{width:38px;height:38px;border-radius:12px;object-fit:contain;box-shadow:var(--shadow);background:#fff}
+
+    /* Service galleries */
+    .item.service{cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
+    .item.service .svc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+    .item.service .gallery{display:none;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .item.service .gallery img{width:100%;border-radius:12px;border:1px solid #f0d9e1}
+    .item.service.expanded{transform:scale(1.01);box-shadow:var(--shadow);grid-column:1/-1}
+    .item.service.expanded .gallery{display:grid}
+    .item .chev{transition:transform .2s ease}
+    .item.service.expanded .chev{transform:rotate(90deg)}
+
+    /* Footer */
+    .footer-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .site-footer{background:#fff;border-top:1px solid #f1d6df;padding:32px 0 120px}
+    .copy{margin-top:12px;color:#777;font-size:13px}
+
+    /* Theme toggle / Dark mode */
+    #themeToggle{min-width:44px}
+        html[data-theme="dark"] header{background:rgba(10,12,16,.7);border-bottom-color:#20232b}
+    html[data-theme="dark"] .item, html[data-theme="dark"] .card{border-color:#232833}
+    html[data-theme="dark"] .badge{background:#211621;border-color:#3a2040;color:#ff8bbb}
+    html[data-theme="dark"] .site-footer{background:#0d0f14;border-top-color:#232833}
+
+    /* Place WA widget to right-bottom (override) */
+    .wa-wrapper{right:16px;left:auto}
+  /* WhatsApp popup avatar image */
+    .wa-avatar-img{width:40px;height:40px;border-radius:12px;object-fit:contain;box-shadow:var(--shadow);background:#fff}
+
+    /* Minimal service cards */
+    .service-min{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+    .service-min .svc-img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid #f0d9e1;background:#fff}
+    .service-min .svc-body h3{margin:0 0 6px;font-size:16px}
+    .service-min .svc-body p{margin:0 0 10px;color:var(--muted);font-size:14px}
+    .service-min .svc-actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* Modern spacing & interactions */
+    .btn{cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.08)}
+    .list{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+    .item{padding:20px}
+    #themeToggle{cursor:pointer}
+
+    /* Dark mode fixes */
+    html[data-theme="dark"] .card, html[data-theme="dark"] .item, html[data-theme="dark"] .form{background:var(--card)}
+    html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea{background:#0f1218;border-color:#2a2f3a;color:var(--text)}
+    html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder{color:#9aa3b2}
+    html[data-theme="dark"] .btn{background:#0f1218;border-color:#2a2f3a;color:var(--text)}
+    html[data-theme="dark"] .btn.btn--primary{background:var(--primary)}
+    html[data-theme="dark"] .service-min .svc-img{background:#0f1218;border-color:#2a2f3a}
+    html[data-theme="dark"] .wa-popup{background:var(--card);border-color:#232833}
+
+    /* Minimal service cards tweaks */
+    .service-min{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center}
+    .service-min .svc-img{width:100px;height:100px}
+    .service-min .svc-actions .btn{padding:10px 12px}
+  /* Nav menu */
+    html{scroll-behavior:smooth}
+    .menu{display:flex;gap:12px;flex-wrap:wrap}
+    .menu a{padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600}
+    .menu a:hover{background:#ffe6ef}
+    @media(min-width:880px){.menu{margin:0 10px}}
+
+    /* Services grid 4-col on large */
+    .list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+    @media(min-width:1200px){.list{grid-template-columns:repeat(4,1fr)}}
+
+    /* New vertical service cards */
+    .service-card{display:flex;flex-direction:column;gap:12px}
+    .service-card .svc-img{width:100%;aspect-ratio:4/5;height:auto;border-radius:16px;border:1px solid #f0d9e1;object-fit:cover;background:#fff}
+    .service-card .svc-body h3{margin:2px 0 6px}
+    .service-card .svc-body p{margin:0 0 10px;color:var(--muted)}
+
+  /* Header layout improvements */
+    .nav{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+    .menu{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+    .cta{display:flex;align-items:center;gap:10px}
+    @media(max-width:880px){
+      .nav{grid-template-columns:1fr auto;gap:10px}
+      .menu{grid-column:1/-1;order:3;justify-content:flex-start;overflow:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+      .cta{justify-self:end}
+    }
+    html[data-theme="dark"] .menu a{color:var(--text)}
+    html[data-theme="dark"] .menu a:hover{background:#1f2330}
+
+    /* Socials */
+    .social-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:34px;border-radius:999px;border:1px solid #f1d6df;background:#fff;font-weight:700;box-shadow:var(--shadow);white-space:nowrap}
+    .social-link.ig{background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;border-color:transparent}
+    .social-link.tt{background:#000;color:#fff;border-color:#000}
+    html[data-theme="dark"] .social-link{background:#0f1218;border-color:#2a2f3a;color:var(--text)}
+    html[data-theme="dark"] .social-link.ig{background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);border-color:transparent;color:#fff}
+    html[data-theme="dark"] .social-link.tt{background:#000;border-color:#000;color:#fff}
+
+    /* Services grid 4-col and bigger cards */
+    .list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+    @media(min-width:1200px){.list{grid-template-columns:repeat(4,1fr)}}
+    .service-card{display:flex;flex-direction:column;gap:14px}
+    .service-card .svc-img{width:100%;aspect-ratio:4/5;height:auto;border-radius:16px;border:1px solid #f0d9e1;object-fit:cover;background:#fff}
+
+    /* Scrollbar (toz pembe) */
+    :root{scrollbar-color:#ffd9e8 transparent;scrollbar-width:thin}
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-thumb{background:#ffd9e8;border-radius:8px}
+    ::-webkit-scrollbar-track{background:transparent}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .4s ease, transform .4s ease}
+    .reveal.is-visible{opacity:1;transform:none}
+  /* Navbar tighten headings inline */
+    .menu{gap:24px;flex-wrap:nowrap;justify-content:center}
+    @media(max-width:880px){.menu{overflow:auto;white-space:nowrap}}
+    /* Social row inside contact */
+    .social-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px}
+    /* Floating Theme Toggle (bottom-left) */
+    .theme-wrap{position:fixed;left:16px;bottom:16px;z-index:68}
+    .theme-fab{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f1d6df;border-radius:999px;padding:10px 14px;box-shadow:var(--shadow);font-weight:700;cursor:pointer}
+    html[data-theme="dark"] .theme-fab{background:#0f1218;border-color:#2a2f3a;color:var(--text)}
+  /* Dark theme variables (full override) */
+    html[data-theme="dark"]{
+      --bg:#0d0f14;
+      --card:#12151c;
+      --text:#e8edf7;
+      --muted:#9aa3b2;
+      --primary:#ff3d7f;
+      --primary-600:#d22f67;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --hero-blob:#141824;
+      --flower-petal:#f2f4fb;
+      --flower-center:#f0c36a;
+      --flower-stroke:#6f7b9e;
+    }
+  /* HERO decorative background */
+    .hero-decor{position:absolute;inset:0;z-index:0;pointer-events:none}
+    .hero > *:not(.hero-decor){position:relative;z-index:1}
+    .hero-decor::before{content:"";position:absolute;right:-12%;top:-22%;width:80vw;max-width:900px;aspect-ratio:1;background:radial-gradient(42% 42% at 50% 50%, var(--hero-blob), transparent 60%);filter:blur(22px);opacity:.9}
+    .hero-svg{position:absolute;opacity:.18;animation:floaty 10s ease-in-out infinite alternate}
+    .hero-svg-left{left:10%;right:auto;top:2%;width:min(32vw,440px)}
+    html[data-theme="dark"] .hero-svg{opacity:.26}
+    .hero-svg .petal, .hero-svg .center{fill:transparent;stroke:var(--flower-stroke);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(8px)}}
+    .hero-decor::after{content:"";position:absolute;left:-18%;bottom:-28%;width:38vw;max-width:460px;aspect-ratio:1;background:radial-gradient(40% 40% at 50% 50%, var(--hero-blob), transparent 65%);filter:blur(20px);opacity:.4}
+  </style>
+  
+  <!-- Structured Data: LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "AY-ZE Saç & Güzellik Merkezi",
+    "telephone": "+90 542 534 15 39",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Üniversite Mahallesi, Kanarya Sokak No:30/1 Parseller",
+      "addressLocality": "Avcılar",
+      "addressRegion": "İstanbul",
+      "addressCountry": "TR"
+    },
+    "openingHours": ["Mo-Su 09:00-20:00"],
+    "url": "https://example.com/",
+    "image": "images/logo.png"
+  }
+</script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="images/logo.png" alt="AY‑ZE logo" class="brand-logo" loading="lazy">
+        AY‑ZE Saç & Güzellik
+      </div>
+      <nav class="menu"><a href="#home">Ana Sayfa</a><a href="#about">Hakkımızda</a><a href="#services">Hizmetlerimiz</a><a href="#randevu">Randevu Almak İstiyorum</a></nav>
+      <div class="cta">
+        <a class="btn hide-mobile" href="tel:+905425341539" aria-label="Telefonla ara">📞 Ara</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero grid">
+      <div class="hero-decor" aria-hidden="true">
+        <svg class="hero-svg hero-svg-left" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="translate(300,300) scale(1.15)">
+            <g>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(30)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(60)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(90)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(120)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(150)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(180)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(210)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(240)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(270)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(300)"/>
+              <ellipse class="petal" cx="0" cy="-140" rx="22" ry="70" transform="rotate(330)"/>
+              <circle class="center" cx="0" cy="0" r="20"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>Avcılar’da Modern & Neşeli Güzellik Deneyimi</h1>
+        <p>Saç kesim, renklendirme, bakım, cilt ve makyaj uygulamalarında uzman ekiple; şık, temiz ve konforlu ortamda hizmet.</p>
+        <div class="badges">
+          <span class="badge">Profesyonel ekip</span>
+          <span class="badge">Kaliteli ürünler</span>
+          <span class="badge">Randevu ile</span>
+        </div>
+      </div>
+      <div class="card contact">
+        <h2>İletişim & Adres</h2>
+        <a href="https://wa.me/905425341539?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">💬 WhatsApp: <strong>0542 534 15 39</strong></a>
+        <a href="tel:+905425341539">📞 Telefon: <strong>0542 534 15 39</strong></a>
+        
+        <div>🕒 <strong>Her gün 09:00 – 20:00</strong></div>
+        <div class="social-row">
+          <a class="social-link ig" href="https://www.instagram.com/ayzeguzellikmerkezi/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a class="social-link tt" href="https://www.tiktok.com/@ayzeguzellikmerkezi?lang=tr-TR" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+        </div>
+        
+          <a class="btn" href="https://wa.me/905425341539?text=Merhaba%20AY-ZE%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">🗓️ Randevu Al</a>
+          <a class="btn" href="https://wa.me/905425341539?text=Merhaba%2C%20fiyat%20bilgisi%20rica%20ederim." target="_blank" rel="noopener">💬 Fiyat bilgisi için yazın</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%C3%9Cniversite%20Mahallesi%20Kanarya%20Sokak%20No%2030%20%2F1%20Parseller%20Avc%C4%B1lar%20%C4%B0stanbul" target="_blank" rel="noopener">🗺️ Yol Tarifi</a>
+        
+        <small style="color:#777">Fiyatlarımız kişiye özel; <strong>fiyat bilgisi için WhatsApp’tan iletişime geçin.</strong></small>
+        <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          src="https://www.google.com/maps?q=Üniversite%20Mahallesi%20Kanarya%20Sokak%20No%2030%20/1%20Parseller%20Avcılar%20İstanbul&output=embed"></iframe>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Hizmetler</h2>
+      <div class="list">
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/sac-tasarim.png" alt="Saç Tasarımı">
+          <div class="svc-body">
+            <h3>Saç Tasarımı</h3>
+            <p>Kişiye özel kesim, fön ve stil danışmanlığı.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Saç Tasarımı">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Saç Tasarımı">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/tesettur.png" alt="Tesettür Bölümü">
+          <div class="svc-body">
+            <h3>Tesettür Bölümü</h3>
+            <p>Konforlu alanda bone ve örtüye uygun saç tasarımları.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Tesettür Bölümü">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Tesettür Bölümü">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/manikür.png" alt="Manikür & Pedikür">
+          <div class="svc-body">
+            <h3>Manikür & Pedikür</h3>
+            <p>Hijyenik bakım, ojeler ve spa dokunuşları.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Manikür & Pedikür">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Manikür & Pedikür">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/cilt-bakim.png" alt="Cilt Bakımı">
+          <div class="svc-body">
+            <h3>Cilt Bakımı</h3>
+            <p>Cilt tipinize özel derinlemesine bakım ve parlak görünüm.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Cilt Bakımı">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Cilt Bakımı">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/epilasyon.png" alt="Lazer Epilasyon">
+          <div class="svc-body">
+            <h3>Lazer Epilasyon</h3>
+            <p>Konforlu, etkili ve cilt tipinize uygun epilasyon.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Lazer Epilasyon">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Lazer Epilasyon">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/kas-tasarim.png" alt="Kaş & Kirpik Uygulamaları">
+          <div class="svc-body">
+            <h3>Kaş & Kirpik Uygulamaları</h3>
+            <p>Şekillendirme, lifting ve kalıcı yöntemlerle doğal görünüm.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Kaş & Kirpik Uygulamaları">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Kaş & Kirpik Uygulamaları">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/bakim.png" alt="Bakım ve Güzellik Hizmetleri">
+          <div class="svc-body">
+            <h3>Bakım ve Güzellik Hizmetleri</h3>
+            <p>El-ayak bakımı, peeling ve güzelliğe dair pek çok uygulama.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Bakım ve Güzellik Hizmetleri">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Bakım ve Güzellik Hizmetleri">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+        <div class="item service-card reveal">
+          <img class="svc-img" src="images/protez-tirnak.png" alt="Protez Tırnak">
+          <div class="svc-body">
+            <h3>Protez Tırnak</h3>
+            <p>Dayanıklı ve estetik görünümlü protez tırnak uygulamaları.</p>
+            <div class="svc-actions">
+              <a href="#" class="btn btn--primary svc-book" data-svc="Protez Tırnak">🗓️ Randevu Al</a>
+              <a href="#" class="btn svc-price" data-svc="Protez Tırnak">💬 Fiyat bilgisi al</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="section" id="randevu">
+      <h2>Randevu Formu</h2>
+      <form class="form" id="randevuForm">
+        <div class="form-grid">
+          <div><label>Ad Soyad
+            <input type="text" id="fName" required placeholder="Adınız Soyadınız" />
+          </label></div>
+          <div><label>Telefon
+            <input type="tel" id="fPhone" placeholder="05xx xxx xx xx" />
+          </label></div>
+          <div><label>Hizmet
+            <select id="fService" required>
+              <option value="" disabled selected>Seçiniz</option>
+              <option>Saç Tasarımı</option>
+              <option>Tesettür Bölümü</option>
+              <option>Manikür & Pedikür</option>
+              <option>Cilt Bakımı</option>
+              <option>Lazer Epilasyon</option>
+              <option>Kaş & Kirpik Uygulamaları</option>
+              <option>Bakım ve Güzellik Hizmetleri</option>
+              <option>Protez Tırnak</option>
+            </select>
+          </label></div>
+          <div><label>Tarih
+            <input type="date" id="fDate" />
+          </label></div>
+          <div><label>Saat
+            <input type="time" id="fTime" />
+          </label></div>
+          <div class="full"><label>Notunuz
+            <textarea id="fNote" placeholder="Eklemek istedikleriniz"></textarea>
+          </label></div>
+        </div>
+        <button type="submit">💬 WhatsApp’tan Randevu İste</button>
+        <p style="font-size:12px;color:#777;margin-top:8px">Gönder’e bastığınızda WhatsApp sohbeti açılır; bilgileriniz mesaj olarak iletilir.</p>
+      </form>
+    </section>
+    <section class="section" id="about">
+      <h2>Hakkımızda</h2>
+      <div class="card" style="display:grid;gap:12px">
+        <p><strong>AY‑ZE Saç & Güzellik Merkezi</strong> olarak Avcılar’da <em>yeni açılan</em> bir salonuz. Amacımız; modern, hijyenik ve konforlu bir ortamda profesyonel ekibimizle size kişiselleştirilmiş bakım deneyimi sunmak.</p>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li><strong>Profesyonel ekip:</strong> Deneyimli uzmanlarımız trend ve teknikleri yakından takip eder.</li>
+          <li><strong>Hijyen & konfor:</strong> Tüm işlemler hijyen protokollerine uygun, steril ekipmanlarla yapılır.</li>
+          <li><strong>Kişiye özel yaklaşım:</strong> Saç ve cilt analizine göre en uygun işlem planı hazırlanır.</li>
+          <li><strong>Memnuniyet odaklı:</strong> Sizi mutlu eden doğal ve kalıcı sonuçlar için buradayız.</li>
+        </ul>
+        <div class="social-row">
+          <a class="social-link ig" href="https://www.instagram.com/ayzeguzellikmerkezi/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a class="social-link tt" href="https://www.tiktok.com/@ayzeguzellikmerkezi?lang=tr-TR" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="gap:8px"><img src="images/logo.png" alt="AY‑ZE logo" class="brand-logo" loading="lazy"> AY‑ZE Saç & Güzellik</div>
+        <p style="color:var(--muted);margin:8px 0 0">Her gün <strong>09:00–20:00</strong> arası açığız.</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:16px">İletişim</h3>
+        <p>📞 <a href="tel:+905425341539">0542 534 15 39</a><br>💬 <a href="https://wa.me/905425341539" target="_blank" rel="noopener">WhatsApp 0542 534 15 39</a><br>📍 Üniversite Mah. Kanarya Sok. No:30/1 Parseller, Avcılar / İstanbul</p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:16px">Hızlı Bağlantılar</h3>
+        <p><a href="#randevu">🗓️ Randevu Formu</a><br><a href="https://www.google.com/maps/search/?api=1&query=%C3%9Cniversite%20Mahallesi%20Kanarya%20Sokak%20No%2030%20%2F1%20Parseller%20Avc%C4%B1lar%20%C4%B0stanbul" target="_blank" rel="noopener">🗺️ Yol Tarifi</a></p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:16px">Sosyal Medya</h3>
+        <p><a class="social-link ig" href="https://www.instagram.com/ayzeguzellikmerkezi/" target="_blank" rel="noopener">Instagram</a><br>
+        <a class="social-link tt" href="https://www.tiktok.com/@ayzeguzellikmerkezi?lang=tr-TR" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <div class="container copy">© <span id="y"></span> AY‑ZE Saç & Güzellik Merkezi – Avcılar / İstanbul</div>
+  </footer>
+
+  <!-- Theme Floating Toggle (sol alt) -->
+  <div class="theme-wrap"><button id="themeFab" class="theme-fab" aria-label="Tema değiştir">🌙 Gece</button></div>
+
+  <!-- WhatsApp Floating Button & Popup (sol alt) -->
+  <div class="wa-wrapper" aria-live="polite">
+    <div class="wa-popup" id="waPopup" role="dialog" aria-modal="false" aria-labelledby="waTitle">
+      <div class="wa-header">
+        <img src="images/logo.png" alt="AY‑ZE logo" class="wa-avatar-img" loading="lazy">
+        <div>
+          <div class="wa-title" id="waTitle">WhatsApp ile Hızlı İletişim</div>
+          <div class="wa-sub">0542 534 15 39 • Hızlı yanıt</div>
+        </div>
+      </div>
+      <div class="wa-actions">
+        <a href="https://wa.me/905425341539?text=Merhaba%2C%20fiyat%20bilgisi%20rica%20ederim." target="_blank" rel="noopener"><span>💬 Fiyat bilgisi için iletişime geçin</span>➡️</a>
+        <a href="https://wa.me/905425341539?text=Merhaba%2C%20Konum%20paylaşabilir%20misiniz%3F" target="_blank" rel="noopener"><span>📍 Konum gönder</span>➡️</a>
+      </div>
+    </div>
+    <button class="wa-fab" id="waFab" aria-expanded="false" aria-controls="waPopup">💬 <small>WhatsApp</small></button>
+  </div>
+
+  <script>
+    // Yıl
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // WhatsApp widget toggle + localStorage'da hatırla
+    const fab = document.getElementById('waFab');
+    const popup = document.getElementById('waPopup');
+
+    const open = () => { popup.style.display = 'block'; fab.setAttribute('aria-expanded','true'); localStorage.setItem('wa_open','1'); };
+    const close = () => { popup.style.display = 'none'; fab.setAttribute('aria-expanded','false'); localStorage.setItem('wa_open','0'); };
+
+    fab.addEventListener('click', ()=>{
+      (popup.style.display === 'block') ? close() : open();
+    });
+
+    const pref = localStorage.getItem('wa_open');
+    if(pref === null){ open(); } else if(pref === '1'){ open(); } else { close(); }
+
+    // Randevu formu -> WhatsApp'a yönlendir
+    const rForm = document.getElementById('randevuForm');
+    if(rForm){
+      rForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const phone = document.getElementById('fPhone').value.trim();
+        const service = document.getElementById('fService').value;
+        const date = document.getElementById('fDate').value;
+        const time = document.getElementById('fTime').value;
+        const note = document.getElementById('fNote').value.trim();
+        const text = `Merhaba AY-ZE, randevu talep ediyorum.
+Ad Soyad: ${name}
+Telefon: ${phone}
+Hizmet: ${service}
+Tarih: ${date}
+Saat: ${time}
+Not: ${note}`;
+        const url = `https://wa.me/905425341539?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+      });
+    }
+
+    // Tema geçişi (gece/gündüz)
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){ root.setAttribute('data-theme', savedTheme); }
+    function setToggleText(){
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const themeToggleEl = document.getElementById('themeToggle');
+      const themeFabEl = document.getElementById('themeFab');
+      if(themeToggleEl){ themeToggleEl.innerHTML = isDark ? '☀️ <span class="hide-mobile">Gündüz</span>' : '🌙 <span class="hide-mobile">Gece</span>'; }
+      if(themeFabEl){ themeFabEl.textContent = isDark ? '☀️ Gündüz' : '🌙 Gece'; }
+    }
+    function toggleTheme(){
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      setToggleText();
+    }
+    setToggleText();
+    document.getElementById('themeFab')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  </script>
+<script>
+  // Reveal on scroll (mobile friendly)
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); observer.unobserve(e.target);} });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+<script>
+  // Hizmet kartı butonları -> WhatsApp (taşıma ve düzeltme)
+  document.addEventListener('click', function(e){
+    const priceBtn = e.target.closest('.svc-price');
+    const bookBtn = e.target.closest('.svc-book');
+    if(priceBtn){
+      e.preventDefault();
+      const svc = priceBtn.dataset.svc;
+      const text = `Merhaba, ${svc} hizmetinin fiyatını öğrenebilir miyim?`;
+      window.open(`https://wa.me/905425341539?text=${encodeURIComponent(text)}`,'_blank');
+    }
+    if(bookBtn){
+      e.preventDefault();
+      const svc = bookBtn.dataset.svc;
+      const text = `Merhaba AY-ZE, ${svc} için randevu almak istiyorum.`;
+      window.open(`https://wa.me/905425341539?text=${encodeURIComponent(text)}`,'_blank');
+    }
+  });
+</script>
+</body>
+</html>
